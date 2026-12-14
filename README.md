@@ -4,20 +4,24 @@ Veri Madenciliğine Giriş final projesi. Çalışma, veri bilimi alanındaki ad
 
 İnceleme, modelleme ve sonuçlar [proje notebook’unda](notebooks/01_hr_analytics_classification.ipynb) yer alır. Karşılaştırılan modeller Decision Tree, Gaussian Naive Bayes, kNN, SVM, Bagging, AdaBoost, Gradient Boosting ve XGBoost’tur.
 
+## Proje yapısı
+
+- [`data/raw/aug_train.csv`](data/raw/aug_train.csv) analiz ve modelleme için kullanılan veri dosyasıdır.
+- [`notebooks/01_hr_analytics_classification.ipynb`](notebooks/01_hr_analytics_classification.ipynb) analiz kodlarını, açıklamaları ve kaydedilmiş sonuçları içerir.
+- [`requirements.txt`](requirements.txt) Python ve Jupyter ortamında kullanılacak paket sürümlerini belirtir.
+
 ## Kurulum ve çalıştırma
 
-Yeni bir Conda ortamı gerekiyorsa proje dizininde şu komutu çalıştırın.
+Önerilen Python sürümü 3.11’dir. Anaconda Prompt’ta proje kök dizinine geçin ve şu komutları çalıştırın.
 
 ```bash
-conda create -n hr-classification -c conda-forge python=3.11 pandas numpy matplotlib seaborn scikit-learn xgboost notebook
-```
-
-Veri dosyası `data/raw/aug_train.csv` yolundadır. Ortamı etkinleştirip notebook’u açın ve tüm hücreleri sırasıyla çalıştırın.
-
-```bash
+conda create -n hr-classification python=3.11 pip -y
 conda activate hr-classification
+python -m pip install -r requirements.txt
 python -m notebook notebooks/01_hr_analytics_classification.ipynb
 ```
+
+Jupyter açıldığında **Kernel → Restart Kernel and Run All Cells** komutuyla notebook’u baştan çalıştırabilirsiniz. Veri pakete dahildir. Paketlerin kurulumu tamamlandıktan sonra analiz çevrimdışı çalışabilir.
 
 ## Yöntem
 
@@ -33,4 +37,4 @@ En yüksek başlangıç CV F1 değerlerini Bagging (0,6268) ve XGBoost (0,6241) 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Bagging | 0,7951 | 0,5655 | 0,7686 | 0,6516 | 0,8179 | 0,5514 |
 
-Sonuçlar Python 3.11.18, pandas 3.1.1, scikit-learn 1.9.1 ve XGBoost 3.2.0 ile doğrulandı.
+Şirket ve aday bilgilerinde eksikler vardır. Test kayıtlarının %0,73’ü eğitimde görülen özellik profilleriyle örtüşür ve bu durum metrikleri bir miktar iyimser kılabilir. Hedef değişken iş değiştirme niyetini temsil eder. Bulguların başka aday gruplarına genellenebilirliği bu çalışmada ölçülmemiştir.
