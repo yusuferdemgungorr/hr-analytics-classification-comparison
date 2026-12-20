@@ -23,6 +23,11 @@ python -m notebook notebooks/01_hr_analytics_classification.ipynb
 
 Jupyter açıldığında **Kernel → Restart Kernel and Run All Cells** komutuyla notebook’u baştan çalıştırabilirsiniz. Veri pakete dahildir. Paketlerin kurulumu tamamlandıktan sonra analiz çevrimdışı çalışabilir.
 
+## Kullanılan araçlar
+
+- Veri inceleme ve işleme için pandas ve NumPy, görselleştirme için Matplotlib ve Seaborn, modelleme ve değerlendirme için scikit-learn ve XGBoost kullanıldı. Notebook, Jupyter Notebook ve IPython ile çalıştırıldı.
+- Notebook’un geliştirilmesinde ChatGPT/Codex desteğinden yararlanıldı.
+
 ## Yöntem
 
 - Veri bütünlüğü ve eksik değerler incelendi. Özellik dağılımları ve hedefle ilişkileri eğitim kümesinde değerlendirildi.
